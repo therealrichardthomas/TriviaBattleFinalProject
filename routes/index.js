@@ -1,0 +1,1 @@
+// Handles GET / and renders the home page.
