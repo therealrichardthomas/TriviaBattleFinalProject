@@ -1,6 +1,6 @@
 # TriviaBattleFinalProject
 
-**Submitted by:**<br>
+**Submitted by:** Richard Thomas (rthoma18)<br>
 **Group Members:** Adithi Vardhan (), Prithika Mohanraj (), Richard Thomas (rthoma18)<br>
 **App Description:**<br>
 **YouTube Video Link:** <br>
