@@ -1,1 +1,72 @@
 <!-- 	Displays the player's name, final score, difficulty, and buttons to play again or view the leaderboard. -->
+  <!DOCTYPE html>
+  <html lang="en">
+    <head>
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>Results</title>
+      <link rel="stylesheet" href="/style.css">
+      <link rel="stylesheet" href="/css/results.css">
+    </head>
+    <body>
+      <div class="container">
+        <section class="app-header" >
+          <h4>Trivia Battle</h4>
+          <a href="/leaderboard">Leaderboard</a>
+        </section>
+
+        <div class="score-summary">
+          <h2>Game Complete!</h2>
+          <p>Great job, <%= results.playerName %>!</p>
+          <p>Difficulty: <%= results.difficulty %></p>
+  
+          <h1><%= results.score %>/<%= results.totalQuestions %></h1>
+          <p><strong><%= results.score / results.totalQuestions * 100 %>% Accuracy</strong></p>
+          <div class="accuracy-bar">
+            <progress class="accuracy-fill" value="<%= results.score %>" max="<%= results.totalQuestions %>"></progress>
+          </div>
+        </div>
+
+        <div class="statistics">
+          <div class="statistic-card">
+            <h2><%= results.score %></h2>
+            <p>Correct Answers</p>
+          </div>
+          <div class="statistic-card">
+            <h2><%= results.totalQuestions - results.score %></h2>
+            <p>Incorrect Answers</p>
+          </div>
+        </div>
+
+        <div class="answer-review">
+          <h3>Answer Review</h3>
+          <% results.answerReview.forEach((item, index) => { %>
+            <div class="review-card <%= item.isCorrect ? 'correct-answer' : 'incorrect-answer' %>">
+              <h4>Question <%= index + 1 %></h4>
+
+              <% if (item.isCorrect) { %>
+                <p> Correct </p>
+              <% } else { %>
+                <p> Incorrect</p>
+                <% } %>
+
+              <h3> <%= item.question %></h3>
+              <p>Your answer: <%= item.submittedAnswer %></p>
+
+              <% if (!item.isCorrect) { %>
+                <p> Correct Answer: <%= item.correctAnswer %> </p>
+              <% } %>
+
+            </div>
+          <% }); %>
+        </div>
+
+        <div class="results-actions">
+          <a class="primary-button" href="/">Play Again</a>
+          <a class="secondary-button" href="/leaderboard">View Leaderboard</a>
+        </div>
+
+      </div>
+      
+    </body>
+  </html>
