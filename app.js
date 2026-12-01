@@ -35,14 +35,13 @@ app.use(
 // routes
 const indexRouter = require("./routes/index");
 const resultsRouter = require("./routes/results");
-// const leaderboardRouter = require("./routes/leaderboard");
+const leaderboardRouter = require("./routes/leaderboard");
+const gameRouter = require("./routes/game");
 
 app.use("/", indexRouter);
 app.use("/results", resultsRouter);
-// app.use("/leaderboard", leaderboardRouter);
-
-// const gameRouter = require("./routes/game");
-// app.use("/game", gameRouter);
+app.use("/leaderboard", leaderboardRouter);
+app.use("/game", gameRouter);
 
 
 // Connect to MongoDB before starting server
