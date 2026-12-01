@@ -1,0 +1,163 @@
+/* Results page css*/
+.score-summary {
+  padding: 30px;
+  margin-bottom: 20px;
+  border: 1px solid var(--elevated-surface-color);
+  border-radius: var(--card-radius);
+  background-color: var(--surface-color);
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.score-summary h2,
+.container > h2 {
+  color: var(--primary-color);
+  font-size: 32px;
+  text-align: center;
+}
+
+.score-summary p,
+.container > p {
+  color: var(--secondary-text-color);
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.score-summary h1,
+.container > h1 {
+  margin: 22px 0 8px;
+  font-size: 64px;
+  text-align: center;
+}
+
+.score-summary strong,
+.container > p strong { color: var(--text-color); }
+
+.accuracy-bar {
+  width: 100%;
+  max-width: 560px;
+  margin: 16px auto 0;
+}
+
+.container > .accuracy-bar { margin-bottom: 30px; }
+
+.accuracy-fill {
+  display: block;
+  width: 100%;
+  height: 14px;
+  appearance: none;
+  -webkit-appearance: none;
+  border: 0;
+  border-radius: 999px;
+  overflow: hidden;
+  background-color: var(--elevated-surface-color);
+  color: var(--primary-color);
+  accent-color: var(--primary-color);
+}
+
+.accuracy-fill::-webkit-progress-bar {
+  background-color: var(--elevated-surface-color);
+  border-radius: 999px;
+}
+.accuracy-fill::-webkit-progress-value {
+  background-color: var(--primary-color);
+  border-radius: 999px;
+}
+.accuracy-fill::-moz-progress-bar {
+  background-color: var(--primary-color);
+  border-radius: 999px;
+}
+
+/* The :has() selector also supports the current unnamed statistics wrapper. */
+.statistics,
+.container > div:has(> .statistic-card) {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 30px;
+}
+
+.statistic-card {
+  padding: 22px 14px;
+  border: 1px solid var(--elevated-surface-color);
+  border-radius: var(--card-radius);
+  background-color: var(--surface-color);
+  text-align: center;
+}
+
+.statistic-card h2 { font-size: 34px; margin-bottom: 6px; }
+.statistic-card p { color: var(--secondary-text-color); margin: 0; }
+.statistic-card:first-child h2 { color: var(--success-color); }
+.statistic-card:nth-child(2) h2 { color: var(--error-text-color); }
+
+.answer-review { margin-bottom: 30px; }
+.answer-review > h3 { color: var(--primary-color); font-size: 24px; margin-bottom: 16px; }
+
+.review-card {
+  padding: 20px;
+  margin-bottom: 14px;
+  border: 1px solid var(--elevated-surface-color);
+  border-left: 4px solid var(--border-color);
+  border-radius: var(--button-radius);
+  background-color: var(--surface-color);
+  overflow-wrap: anywhere;
+}
+
+.review-card h4 {
+  font-size: 14px;
+  color: var(--secondary-text-color);
+  margin-bottom: 6px;
+}
+
+.review-card h3 { font-size: 18px; margin: 10px 0; }
+.review-card p { color: var(--secondary-text-color); margin: 0 0 8px; }
+.review-card p:last-child { margin-bottom: 0; }
+
+.correct-answer { border-left-color: var(--success-color); }
+.incorrect-answer { border-left-color: var(--error-color); }
+
+/* The status text immediately follows the question-number heading in results.ejs. */
+.correct-answer h4 + p { color: var(--success-color); font-weight: 600; }
+.incorrect-answer h4 + p { color: var(--error-text-color); font-weight: 600; }
+.incorrect-answer p:last-child { color: var(--success-color); }
+
+.results-actions,
+.container > div:last-child:has(> a[href="/"]) {
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+}
+
+.results-actions a,
+.container > div:last-child:has(> a[href="/"]) > a {
+  flex: 1 1 180px;
+  max-width: 280px;
+  display: inline-block;
+  padding: 12px 24px;
+  border: 1px solid var(--primary-color);
+  border-radius: var(--button-radius);
+  text-align: center;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+/* Fallback for the current links without button classes. */
+.results-actions a[href="/"],
+.container > div:last-child:has(> a[href="/"]) > a[href="/"] {
+  color: var(--background-color);
+  background-color: var(--primary-color);
+}
+.results-actions a[href="/"]:hover,
+.container > div:last-child:has(> a[href="/"]) > a[href="/"]:hover {
+  background-color: var(--primary-hover-color);
+}
+.results-actions a[href="/leaderboard"],
+.container > div:last-child:has(> a[href="/"]) > a[href="/leaderboard"] {
+  color: var(--primary-color);
+  background-color: transparent;
+}
+.results-actions a[href="/leaderboard"]:hover,
+.container > div:last-child:has(> a[href="/"]) > a[href="/leaderboard"]:hover {
+  background-color: var(--primary-color);
+  color: var(--background-color);
+}

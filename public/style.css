@@ -2,4 +2,156 @@
 backgrounds, typography, forms, buttons, question 
 containers, and tables. Must include background-color, 
 color, font-size, and at least one Google Font. */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
 
+:root {
+    --background-color: #0f172a;
+    --surface-color: #1e293b;
+    --primary-color: #facc15;
+    --primary-hover-color: #eab308;
+    --text-color: #ffffff;
+    --secondary-text-color: #cbd5e1;
+    --elevated-surface-color: #334155;
+    --border-color: #475569;
+    --success-color: #22c55e;
+    --error-color: #ef4444;
+    --error-text-color: #fca5a5;
+    --error-background-color: #450a0a;
+    --font-family: 'Poppins', sans-serif;
+    --card-radius: 16px;
+    --button-radius: 8px;
+    --content-width: 850px;
+}
+
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    margin: 0;
+    padding: 30px 15px;
+    background-color: var(--background-color);
+    color: var(--text-color);
+    font-family: var(--font-family);
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+h1, h2, h3, h4 {
+    line-height: 1.25;
+    margin: 0 0 12px;
+}
+
+h1 { color: var(--primary-color); font-size: 32px; }
+h2 { font-size: 26px; }
+h3 { font-size: 20px; }
+h4 { font-size: 16px; }
+p { margin: 0 0 12px; }
+
+.subtitle {
+    color: var(--secondary-text-color);
+    font-size: 18px;
+}
+
+:where(a) { color: var(--primary-color); }
+:where(a:hover) { color: var(--primary-hover-color); }
+
+button, input, select, textarea { font: inherit; }
+
+:where(a, button, input, select, textarea):focus-visible {
+    outline: 2px solid var(--primary-color);
+    outline-offset: 4px;
+}
+
+/* Used by the home and results templates; other pages may use their own containers. */
+.container {
+    width: 100%;
+    max-width: var(--content-width);
+    margin: 0 auto;
+}
+
+.app-header,
+.container > section:first-child {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding-bottom: 18px;
+    margin-bottom: 30px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.app-header h4,
+.container > section:first-child h4 {
+    margin: 0;
+    color: var(--primary-color);
+    font-size: 20px;
+    font-weight: 700;
+}
+
+.app-header a,
+.container > section:first-child a {
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.app-header a:hover,
+.container > section:first-child a:hover { text-decoration: underline; }
+
+/* Low-specificity aliases let game.css and leaderboard.css override their own buttons. */
+:where(.primary-button, .secondary-button, .home-button, .submit-button, input[type="submit"]) {
+    display: inline-block;
+    padding: 12px 24px;
+    border: 1px solid var(--primary-color);
+    border-radius: var(--button-radius);
+    font: inherit;
+    font-weight: 600;
+    line-height: 1.4;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease;
+}
+
+:where(.primary-button, .home-button, .submit-button, input[type="submit"]) {
+    background-color: var(--primary-color);
+    color: var(--background-color);
+}
+
+:where(.primary-button, .home-button, .submit-button, input[type="submit"]):hover {
+    background-color: var(--primary-hover-color);
+    border-color: var(--primary-hover-color);
+    color: var(--background-color);
+}
+
+.secondary-button {
+    background-color: transparent;
+    color: var(--primary-color);
+}
+
+.secondary-button:hover {
+    background-color: var(--primary-color);
+    color: var(--background-color);
+}
+
+:where(button, input[type="submit"]):disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+:where(.error-message, .error) {
+    padding: 12px 16px;
+    margin: 0 0 18px;
+    border: 1px solid var(--error-color);
+    border-radius: var(--button-radius);
+    background-color: var(--error-background-color);
+    color: var(--error-text-color);
+    overflow-wrap: anywhere;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    :where(.primary-button, .secondary-button, .home-button, .submit-button, input[type="submit"]) {
+        transition: none;
+    }
+}

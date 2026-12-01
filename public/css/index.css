@@ -1,0 +1,134 @@
+/* Home page css*/
+.container > .hero,
+.container > h2,
+.container > h2 + p {
+    text-align: center;
+}
+
+.hero h1,
+.hero h2,
+.container > h2 {
+    color: var(--primary-color);
+    font-size: 36px;
+    margin: 0 0 12px;
+}
+
+.hero p,
+.container > h2 + p {
+    color: var(--secondary-text-color);
+    font-size: 18px;
+    margin: 0 auto 28px;
+}
+
+.start-form,
+.container > form {
+    width: 100%;
+    max-width: 560px;
+    margin: 0 auto;
+    padding: 30px;
+    background-color: var(--surface-color);
+    border: 1px solid var(--elevated-surface-color);
+    border-radius: var(--card-radius);
+}
+
+.start-form h3,
+.container > form h3 {
+    margin-bottom: 24px;
+    font-size: 22px;
+    text-align: center;
+}
+
+.start-form label,
+.container > form label,
+.difficulty-options legend {
+    font-weight: 600;
+    color: var(--secondary-text-color);
+}
+
+label[for="playerName"] {
+    display: inline-block;
+    margin-bottom: 8px;
+}
+
+#playerName {
+    display: block;
+    width: 100%;
+    padding: 12px 14px;
+    margin: 6px 0 16px;
+    border: 1px solid var(--border-color);
+    border-radius: var(--button-radius);
+    background-color: var(--background-color);
+    color: var(--text-color);
+}
+
+#playerName::placeholder { color: var(--secondary-text-color); opacity: 0.7; }
+#playerName:focus { border-color: var(--primary-color); }
+
+/* Optional fieldset with three wrapping labels gives the difficulty cards a grid layout. */
+.difficulty-options {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    min-width: 0;
+    padding: 0;
+    margin: 0 0 24px;
+    border: 0;
+}
+
+.difficulty-options legend {
+    padding: 0;
+    margin-bottom: 12px;
+}
+
+.difficulty-options label {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+    padding: 12px 8px;
+    border: 1px solid var(--border-color);
+    border-radius: var(--button-radius);
+    background-color: var(--elevated-surface-color);
+    color: var(--text-color);
+    cursor: pointer;
+}
+
+.difficulty-options label:hover,
+.difficulty-options label:focus-within {
+    border-color: var(--primary-color);
+}
+
+.difficulty-options label:has(input:checked) {
+    border-color: var(--primary-color);
+    background-color: var(--primary-color);
+    color: var(--background-color);
+}
+
+input[name="difficulty"] {
+    accent-color: var(--primary-color);
+    cursor: pointer;
+    margin: 0 6px 0 0;
+}
+
+.difficulty-options input[name="difficulty"] { margin: 0; }
+.difficulty-options label:has(input:checked) input { accent-color: var(--background-color); }
+.difficulty-options label:has(input:checked) input:focus-visible { outline-color: var(--background-color); }
+
+/* Keep the existing form functional even before the optional fieldset is added. */
+.container > form > input[name="difficulty"] { margin-inline: 6px 12px; }
+
+.start-form :is(.primary-button, input[type="submit"], button[type="submit"]),
+.container > form :is(.primary-button, input[type="submit"], button[type="submit"]) {
+    display: block;
+    width: 100%;
+    margin-top: 24px;
+}
+
+.container > form + p,
+.container > .page-note {
+    margin-top: 20px;
+    color: var(--secondary-text-color);
+    font-size: 14px;
+    text-align: center;
+}
