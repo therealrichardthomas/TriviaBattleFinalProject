@@ -22,6 +22,8 @@ router.post('/', async (req, res, next) => {
         req.session.playerName = playerName.trim();
         req.session.difficulty = difficulty;
         req.session.questions = questions;
+        delete req.session.results; // clears results from previous game
+
         await new Promise((resolve, reject) => req.session.save(err => err ? reject(err) : resolve()));
         return res.render('game', {
             error: null,
