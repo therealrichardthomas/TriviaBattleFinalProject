@@ -1,0 +1,76 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
+
+* { box-sizing: border-box; }
+body {
+    background-color: #0f172a;
+    color: #ffffff;
+    font-family: 'Poppins', sans-serif;
+    font-size: 16px;
+    margin: 0;
+    padding: 30px 15px;
+}
+.game-container {
+    max-width: 850px;
+    margin: 40px auto;
+    padding: 30px;
+    background-color: #1e293b;
+    border-radius: 16px;
+    text-align: center;
+}
+h1 { color: #facc15; font-size: 32px; margin: 0 0 12px; }
+.subtitle { color: #cbd5e1; font-size: 18px; }
+.game-meta { color: #cbd5e1; margin-bottom: 32px; }
+.game-meta strong { color: #facc15; text-transform: capitalize; }
+.question-card {
+    min-width: 0;
+    text-align: left;
+    background-color: #0f172a;
+    border: 1px solid #475569;
+    border-radius: 12px;
+    padding: 20px;
+    margin: 0 0 24px;
+}
+.question-card legend { color: #facc15; font-weight: 600; padding: 0 8px; }
+.question-text { font-size: 18px; font-weight: 600; margin: 0 0 16px; overflow-wrap: anywhere; }
+.answer-option {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 15px;
+    margin: 10px 0;
+    background-color: #334155;
+    color: #ffffff;
+    border: 1px solid #475569;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: color .15s, border-color .15s, background-color .15s;
+}
+.answer-option span { overflow-wrap: anywhere; min-width: 0; }
+.answer-option input { accent-color: #facc15; flex-shrink: 0; }
+.answer-option:hover, .answer-option:focus-within, .answer-option:has(input:checked) {
+    color: #facc15;
+    border-color: #facc15;
+    background-color: #293548;
+}
+.submit-button, .home-button {
+    display: inline-block;
+    background-color: #facc15;
+    color: #0f172a;
+    padding: 12px 24px;
+    border: none;
+    border-radius: 8px;
+    text-decoration: none;
+    font: 600 16px 'Poppins', sans-serif;
+    cursor: pointer;
+}
+.submit-button:hover, .home-button:hover { background-color: #eab308; }
+.submit-button:focus-visible, .home-button:focus-visible { outline: 3px solid white; outline-offset: 3px; }
+.home-button { margin-top: 18px; }
+.error { color: #fecaca; background-color: #451a1a; padding: 16px; border-radius: 8px; }
+@media (max-width: 600px) {
+    body { padding: 15px 10px; }
+    .game-container { margin: 15px auto; padding: 16px; }
+    h1 { font-size: 26px; }
+    .question-card { padding: 12px; }
+    .submit-button { width: 100%; }
+}
