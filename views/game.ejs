@@ -1,1 +1,40 @@
-<!-- 	Displays all 10 trivia questions with multiple-choice radio buttons and a Submit Answers button. -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trivia Battle | Game</title>
+    <link rel="stylesheet" href="/css/game.css">
+</head>
+<body>
+    <main class="game-container">
+        <header class="game-header">
+            <h1>🏆 Trivia Battle</h1>
+            <% if (error) { %>
+                <p class="error" role="alert"><%= error %></p>
+            <% } else { %>
+                <p class="subtitle">Good luck, <%= playerName %>!</p>
+                <p class="game-meta">Difficulty: <strong><%= difficulty %></strong> · <%= questions.length %> Questions</p>
+            <% } %>
+        </header>
+        <% if (!error) { %>
+            <form action="/results" method="POST">
+                <% questions.forEach((item, index) => { %>
+                    <fieldset class="question-card">
+                        <legend>Question <%= index + 1 %> of <%= questions.length %></legend>
+                        <p class="question-text"><%= item.question %></p>
+                        <% item.answers.forEach((answer, answerIndex) => { %>
+                            <label class="answer-option" for="q<%= index %>-a<%= answerIndex %>">
+                                <input type="radio" id="q<%= index %>-a<%= answerIndex %>" name="answers[<%= index %>]" value="<%= answer %>" required>
+                                <span><%= answer %></span>
+                            </label>
+                        <% }); %>
+                    </fieldset>
+                <% }); %>
+                <button class="submit-button" type="submit">Submit Answers</button>
+            </form>
+        <% } %>
+        <a class="home-button" href="/">Back to Home</a>
+    </main>
+</body>
+</html>

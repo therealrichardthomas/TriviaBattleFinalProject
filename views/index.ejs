@@ -1,2 +1,59 @@
 <!-- 	Home page containing the application title, player name input, difficulty selection, Start Game button, and leaderboard link. -->
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trivia Battle</title>
+    <link rel="stylesheet" href="/style.css">
+    <link rel="stylesheet" href="/css/index.css">
+  </head>
+  <body>
+    <div class="container">
+      <section class="app-header">
+        <h4>Trivia Battle</h4>
+        <a href="/leaderboard">Leaderboard</a>
+      </section>
 
+      <h2>Trivia Battle</h2>
+      <p>Test your knowledge and compete for the highest score!</p>
+
+      <form class="start-form" method="POST" action="/game">
+        <h3>Start a New Game</h3>
+
+        <% if (error) { %>
+          <p class="error-message"><%= error %></p>
+        <% } %>
+
+        <label for="playerName">Player Name</label><br>
+        <input type="text" placeholder="Enter your name" name="playerName" id="playerName" maxlength="80" required/> <br>
+        
+        <fieldset class="difficulty-options">
+          <legend>Select Difficulty</legend>
+      
+          <label for="easyRadio">
+              <input type="radio" name="difficulty"
+                     id="easyRadio" value="easy" required>
+              Easy
+          </label>
+      
+          <label for="mediumRadio">
+              <input type="radio" name="difficulty"
+                     id="mediumRadio" value="medium">
+              Medium
+          </label>
+      
+          <label for="hardRadio">
+              <input type="radio" name="difficulty"
+                     id="hardRadio" value="hard">
+              Hard
+          </label>
+        </fieldset>
+
+        <input class="primary-button" type="submit" value="Start Game" />
+      </form>
+      <p class="page-note" >10 Questions: 3 Difficulty Levels</p>
+    </div>
+  
+  </body>
+</html>
